@@ -1,9 +1,10 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class ExitDoorInteract : BaseInteractable
 {
     public override void Interact()
     {
-        Debug.Log("Interaction accepted!");
+        SceneManager.LoadScene("InterrogationScene");
     }
 }

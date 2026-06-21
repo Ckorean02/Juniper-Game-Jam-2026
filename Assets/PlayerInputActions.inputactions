@@ -107,12 +107,12 @@
         },
         {
             "name": "UI",
-            "id": "1dc2fadd-55c6-4353-9d63-9722596451d7",
+            "id": "0527732c-cc2e-4a97-83a8-0854d66dea7b",
             "actions": [
                 {
                     "name": "Next",
                     "type": "Button",
-                    "id": "78460681-64a9-4388-9151-81dad1023604",
+                    "id": "45cd61d7-5b5d-43db-b2a7-82a0ffc616a5",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -122,8 +122,8 @@
             "bindings": [
                 {
                     "name": "",
-                    "id": "be8b7612-12a0-4397-a1a5-56b26f36fce5",
-                    "path": "<Mouse>/leftButton",
+                    "id": "719b763e-5a3d-49a3-b33d-c6f2aad8aa03",
+                    "path": "<Keyboard>/space",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
