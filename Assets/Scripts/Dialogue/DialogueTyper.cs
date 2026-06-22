@@ -1,63 +1,83 @@
-using System;
-using System.Collections;
-using System.ComponentModel;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class DialogueTyper : MonoBehaviour
 {
-    [SerializeField] TextMeshProUGUI textComponent;
-    [SerializeField] private float textSpeed;
+    [SerializeField] private TextMeshProUGUI textComponent;
+    [SerializeField] private int charsPerSecond = 20;
 
-    private string currentFullText;
+    private CancellationTokenSource typingCts;
 
     public bool IsTyping { get; private set; }
 
-
     private void OnDisable()
     {
-        StopAllCoroutines();
+        CancelTyping();
         IsTyping = false;
     }
 
-    // Call this to start typing a new line
+    // Call this to start typing a new line into this box.
     public void Play(string line)
     {
         gameObject.SetActive(true);
-        currentFullText = line;
-        textComponent.text = string.Empty;
-        StopAllCoroutines();
-        StartCoroutine(TypeLine());
+        CancelTyping();
+        typingCts = new CancellationTokenSource();
+        PlayTextAsync(line, typingCts.Token).Forget();
     }
 
-    // Types out rest of line immediately
+    // Snaps straight to the full line instead of typing it out character by character.
     public void SkipToEnd()
     {
         if (!IsTyping) return;
-        StopAllCoroutines();
-        textComponent.text = currentFullText;
+        CancelTyping();
+        textComponent.ForceMeshUpdate();
+        textComponent.maxVisibleCharacters = textComponent.textInfo.characterCount;
         IsTyping = false;
     }
 
     public void Clear()
     {
-        StopAllCoroutines();
-        textComponent.text = string.Empty;
+        CancelTyping();
+        textComponent.SetText(string.Empty);
         IsTyping = false;
     }
 
-    IEnumerator TypeLine()
+    private void CancelTyping()
+    {
+        typingCts?.Cancel();
+        typingCts?.Dispose();
+        typingCts = null;
+    }
+
+    private async UniTaskVoid PlayTextAsync(string text, CancellationToken cancellationToken)
     {
         IsTyping = true;
 
-        // Type each character 1 by 1
-        foreach (char c in currentFullText)
+        textComponent.SetText(text);
+        textComponent.maxVisibleCharacters = 0;
+        textComponent.ForceMeshUpdate(); // Ensures textInfo.characterCount is correct this frame, not stale/zero
+
+        float delay = 1f / charsPerSecond;
+        float currentTime = Time.time;
+
+        await UniTask.Yield(cancellationToken);
+
+        while (textComponent.maxVisibleCharacters < textComponent.textInfo.characterCount)
         {
-            textComponent.text += c;
-            yield return new WaitForSeconds(textSpeed);
+            await UniTask.Yield(cancellationToken);
+
+            float time = Time.time;
+            while (time - currentTime >= delay &&
+                   textComponent.maxVisibleCharacters < textComponent.textInfo.characterCount)
+            {
+                currentTime += delay;
+                textComponent.maxVisibleCharacters++;
+            }
         }
 
+        textComponent.maxVisibleCharacters = textComponent.textInfo.characterCount;
         IsTyping = false;
     }
 }
