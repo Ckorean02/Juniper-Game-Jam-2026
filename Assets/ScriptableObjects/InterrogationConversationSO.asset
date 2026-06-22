@@ -39,6 +39,10 @@ MonoBehaviour:
       nextLineIndex: 6
     - choiceText: Your mom's house
       nextLineIndex: 5
+    - choiceText: Beach
+      nextLineIndex: 5
+    - choiceText: School
+      nextLineIndex: 5
   - speaker: 0
     text: Wrong answer buddy. You're going to the slammer.
     nextLineIndex: -1
