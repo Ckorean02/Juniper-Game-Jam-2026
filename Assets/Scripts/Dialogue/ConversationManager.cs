@@ -10,7 +10,8 @@ public class ConversationManager : MonoBehaviour
     [SerializeField] private DialogueTyper playerBox;
 
     [Header("Choice UI")]
-    [SerializeField] private ChoiceUI choiceUI; // shown only when a line has choices
+    [SerializeField] private MonoBehaviour choicePresenterBehaviour; // must implement IChoicePresenter (ChoiceUI or ChoiceCarousel)
+    private IChoicePresenter choiceUI;
 
     [Header("Input")]
     [SerializeField] private InputActionReference next;
@@ -33,6 +34,13 @@ public class ConversationManager : MonoBehaviour
     {
         InputManager.Instance.EnableUI();
 
+        choiceUI = choicePresenterBehaviour as IChoicePresenter;
+        if (choiceUI == null)
+        {
+            Debug.LogError($"ConversationManager: {choicePresenterBehaviour.name} does not implement IChoicePresenter.");
+            return;
+        }
+
         officerBox.gameObject.SetActive(false);
         playerBox.gameObject.SetActive(false);
         choiceUI.Hide();
@@ -49,7 +57,8 @@ public class ConversationManager : MonoBehaviour
         {
             activeBox.SkipToEnd();
 
-            // If this line has choices, reveal them immediately after skipping
+            // If this line has choices, reveal them now that typing is finished
+            // rather than waiting for a second press.
             DialogueLine current = conversation.lines[currentIndex];
             if (current.HasChoices)
             {
@@ -75,7 +84,8 @@ public class ConversationManager : MonoBehaviour
 
         if (current.HasChoices)
         {
-            // Show choices after typing has finished
+            // Already finished typing (we only reach this branch when not typing),
+            // so make sure choices are visible.
             ShowChoicesForCurrentLine(current);
             return;
         }
@@ -95,7 +105,7 @@ public class ConversationManager : MonoBehaviour
         if (!conversation.IsValidIndex(index))
         {
             Debug.LogError($"ConversationManager: line index {index} is out of range " +
-                           $"(conversation has {conversation.lines.Length} lines). Ending conversation.");
+                            $"(conversation has {conversation.lines.Length} lines). Ending conversation.");
             EndConversation();
             return;
         }
@@ -136,7 +146,6 @@ public class ConversationManager : MonoBehaviour
 
     private void EndConversation()
     {
-        Debug.Log("Conversation ended");
         officerBox.gameObject.SetActive(false);
         playerBox.gameObject.SetActive(false);
         choiceUI.Hide();
