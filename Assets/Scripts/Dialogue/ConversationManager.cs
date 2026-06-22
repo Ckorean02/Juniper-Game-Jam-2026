@@ -136,6 +136,7 @@ public class ConversationManager : MonoBehaviour
 
     private void EndConversation()
     {
+        Debug.Log("Conversation ended");
         officerBox.gameObject.SetActive(false);
         playerBox.gameObject.SetActive(false);
         choiceUI.Hide();

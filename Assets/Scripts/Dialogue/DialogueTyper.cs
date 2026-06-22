@@ -21,8 +21,6 @@ public class DialogueTyper : MonoBehaviour
         IsTyping = false;
     }
 
-
-    
     // Call this to start typing a new line
     public void Play(string line)
     {
