@@ -11,6 +11,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/InterrogationScene.unity
     guid: c41885769705d9a4995cd157157ba078
+  - enabled: 1
+    path: Assets/Scenes/HallwayScene.unity
+    guid: 813f6bc3521255e4d95b927c0988c5b8
+  - enabled: 1
+    path: Assets/Scenes/SecurityRoomScene.unity
+    guid: 8b0d0093c3355d049a46d2aeb638a8dc
+  - enabled: 1
+    path: Assets/Scenes/VaultScene.unity
+    guid: 10855131db6119947a961cff46dc2fd6
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
