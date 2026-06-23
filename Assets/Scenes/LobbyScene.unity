@@ -799,10 +799,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 385176931479175706, guid: bf9687f6e1bd0aa41b670a3465db7eac, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
     - target: {fileID: 5971978919768893155, guid: bf9687f6e1bd0aa41b670a3465db7eac, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

@@ -169,7 +169,7 @@ GameObject:
   - component: {fileID: 212133348}
   - component: {fileID: 212133349}
   m_Layer: 5
-  m_Name: ChoiceCarouselPanel
+  m_Name: ChoiceCarousel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -241,7 +241,6 @@ MonoBehaviour:
   dragSensitivity: 0.01
   scrollSensitivity: 0.15
   snapSpeed: 12
-  snapVelocityThreshold: 0.01
 --- !u!114 &212133349
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1139,7 +1138,7 @@ MonoBehaviour:
   conversation: {fileID: 11400000, guid: 4f5d5382f203a214ca3aaf355872bb2e, type: 2}
   officerBox: {fileID: 940211083}
   playerBox: {fileID: 418135066}
-  choicePresenterBehaviour: {fileID: 212133348}
+  choiceCarousel: {fileID: 212133348}
   next: {fileID: -3458016591417836979, guid: 7cfeed6c1bfd151488dfe021e2e8ebab, type: 3}
 --- !u!4 &491340624
 Transform:

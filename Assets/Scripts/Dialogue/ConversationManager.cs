@@ -10,8 +10,7 @@ public class ConversationManager : MonoBehaviour
     [SerializeField] private DialogueTyper playerBox;
 
     [Header("Choice UI")]
-    [SerializeField] private MonoBehaviour choicePresenterBehaviour; // must implement IChoicePresenter (ChoiceUI or ChoiceCarousel)
-    private IChoicePresenter choiceUI;
+    [SerializeField] private ChoiceCarousel choiceCarousel;
 
     [Header("Input")]
     [SerializeField] private InputActionReference next;
@@ -34,16 +33,14 @@ public class ConversationManager : MonoBehaviour
     {
         InputManager.Instance.EnableUI();
 
-        choiceUI = choicePresenterBehaviour as IChoicePresenter;
-        if (choiceUI == null)
+        if (choiceCarousel == null)
         {
-            Debug.LogError($"ConversationManager: {choicePresenterBehaviour.name} does not implement IChoicePresenter.");
+            Debug.LogError($"ChoiceCarousel not found.");
             return;
         }
 
         officerBox.gameObject.SetActive(false);
         playerBox.gameObject.SetActive(false);
-        choiceUI.Hide();
 
         BeginConversation(conversation);
     }
@@ -117,7 +114,7 @@ public class ConversationManager : MonoBehaviour
         otherBox.Clear();
         otherBox.gameObject.SetActive(false);
 
-        choiceUI.Hide();
+       // choiceCarousel.Hide();
         waitingOnChoice = false;
         activeBox = speakerBox;
         speakerBox.Play(line.text);
@@ -127,7 +124,7 @@ public class ConversationManager : MonoBehaviour
     {
         if (waitingOnChoice) return;
         waitingOnChoice = true;
-        choiceUI.Show(current.choices, OnChoicePicked);
+        choiceCarousel.Show(current.choices, OnChoicePicked);
     }
 
     private void OnChoicePicked(int nextLineIndex)
@@ -148,7 +145,7 @@ public class ConversationManager : MonoBehaviour
     {
         officerBox.gameObject.SetActive(false);
         playerBox.gameObject.SetActive(false);
-        choiceUI.Hide();
+        choiceCarousel.Hide();
         activeBox = null;
         gameObject.SetActive(false);
     }

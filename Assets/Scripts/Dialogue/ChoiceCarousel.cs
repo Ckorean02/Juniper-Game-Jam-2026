@@ -8,7 +8,7 @@ using UnityEngine.EventSystems;
 // scrolling past the start/end of the list loops seamlessly. Snaps to center
 // one item at a time, and scales items based on distance from center for a
 // "pop" effect. Drives drag + scroll wheel input itself (no ScrollRect).
-public class ChoiceCarousel : MonoBehaviour, IChoicePresenter, IDragHandler, IBeginDragHandler, IEndDragHandler, IScrollHandler
+public class ChoiceCarousel : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDragHandler, IScrollHandler
 {
     [Header("Refs")]
     [SerializeField] private GameObject panel;
@@ -28,7 +28,7 @@ public class ChoiceCarousel : MonoBehaviour, IChoicePresenter, IDragHandler, IBe
     [SerializeField] private float dragSensitivity = 0.01f; // pixels dragged -> fractional index units
     [SerializeField] private float scrollSensitivity = 0.15f;
     [SerializeField] private float snapSpeed = 12f;         // higher = snaps faster
-    [SerializeField] private float snapVelocityThreshold = 0.01f;
+    //[SerializeField] private float snapVelocityThreshold = 0.01f;
 
     private class Slot
     {
@@ -42,11 +42,11 @@ public class ChoiceCarousel : MonoBehaviour, IChoicePresenter, IDragHandler, IBe
     private Action<int> onPicked;
 
     private float scrollOffset;     // fractional "index" currently centered (e.g. 2.35)
-    private float dragVelocity;     // for momentum/snap detection
+    //private float dragVelocity;     // for momentum/snap detection
     private bool dragging;
     private bool snapping;
     private float snapTarget;
-
+    
     private void Awake()
     {
         BuildSlotPool();
@@ -68,7 +68,7 @@ public class ChoiceCarousel : MonoBehaviour, IChoicePresenter, IDragHandler, IBe
         this.choices = choices;
         this.onPicked = onPicked;
         scrollOffset = 0f;
-        dragVelocity = 0f;
+        //dragVelocity = 0f;
         snapping = false;
 
         panel.SetActive(true);
@@ -115,7 +115,7 @@ public class ChoiceCarousel : MonoBehaviour, IChoicePresenter, IDragHandler, IBe
         if (!dragging) return;
         float delta = eventData.delta.y * dragSensitivity; // drag up -> reveal items below -> increases offset
         scrollOffset -= delta;
-        dragVelocity = -delta;
+        //dragVelocity = -delta;
     }
 
     public void OnEndDrag(PointerEventData eventData)
@@ -181,8 +181,8 @@ public class ChoiceCarousel : MonoBehaviour, IChoicePresenter, IDragHandler, IBe
         if (currentChoiceIndex == choiceIndex && Mathf.Abs(scrollOffset - centerIndex) < 0.05f)
         {
             DialogueChoice picked = choices[choiceIndex];
-            Hide();
             onPicked?.Invoke(picked.nextLineIndex);
+            Hide();
         }
         else
         {
