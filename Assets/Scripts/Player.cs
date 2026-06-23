@@ -4,6 +4,8 @@ using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
+    public static Player Instance { get; private set; }
+
     public static event Action OnInteractAction;
     public static event Action<bool, float> OnMovement;
 
@@ -13,6 +15,17 @@ public class Player : MonoBehaviour
 
     private float moveDir;
     private bool wasMoving;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+    }
 
     private void Update()
     {
@@ -47,5 +60,11 @@ public class Player : MonoBehaviour
     private void OnInteractInput(InputAction.CallbackContext obj)
     {
         OnInteractAction?.Invoke();
+    }
+
+    public void TeleportTo(Vector3 position)
+    {
+        // Only change X position
+        transform.position  = new Vector3(position.x, transform.position.y, 0); 
     }
 }
