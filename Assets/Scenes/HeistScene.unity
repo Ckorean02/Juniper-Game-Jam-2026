@@ -252,6 +252,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5966109555766465516, guid: d7b3cc056a2acd749a4bb59c0db7e449, type: 3}
   m_PrefabInstance: {fileID: 4691663278416881071}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &256611844 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3152764459868644542, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
+  m_PrefabInstance: {fileID: 1538523289}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: defc81d5294666e41a01f1e01b81eb0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExitDoorInteract
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -473,6 +484,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &641149834 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3152764459868644542, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
+  m_PrefabInstance: {fileID: 803555526}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: defc81d5294666e41a01f1e01b81eb0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExitDoorInteract
 --- !u!1001 &641786375
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -524,7 +546,7 @@ PrefabInstance:
     - target: {fileID: 3152764459868644542, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
       propertyPath: targetDoor
       value: 
-      objectReference: {fileID: 1168598385}
+      objectReference: {fileID: 641149834}
     - target: {fileID: 3152764459868644542, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
       propertyPath: targetBackground
       value: 
@@ -538,6 +560,22 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
+--- !u!114 &663475935 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3152764459868644542, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
+  m_PrefabInstance: {fileID: 6818158896501993091}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: defc81d5294666e41a01f1e01b81eb0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExitDoorInteract
+--- !u!1 &674978501 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 958584212298774174, guid: ca0f3fbaaad2b9c419cfbb516a19bc43, type: 3}
+  m_PrefabInstance: {fileID: 1837532874}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &683487828 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1418624142286330980, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
@@ -705,7 +743,7 @@ PrefabInstance:
     - target: {fileID: 3152764459868644542, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
       propertyPath: targetDoor
       value: 
-      objectReference: {fileID: 1691223006}
+      objectReference: {fileID: 256611844}
     - target: {fileID: 3152764459868644542, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
       propertyPath: targetBackground
       value: 
@@ -715,9 +753,21 @@ PrefabInstance:
       value: HallwayToVault
       objectReference: {fileID: 0}
     - target: {fileID: 5319639219895429608, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
+      propertyPath: m_Size.x
+      value: 2.0803125
+      objectReference: {fileID: 0}
+    - target: {fileID: 5319639219895429608, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
+      propertyPath: m_Size.y
+      value: 5.17
+      objectReference: {fileID: 0}
+    - target: {fileID: 5319639219895429608, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 4443041355832543892, guid: 8a9660f8045ff224aa8d4b8fa41d801c, type: 3}
+    - target: {fileID: 5319639219895429608, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -819,17 +869,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &970243872 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3152764459868644542, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
-  m_PrefabInstance: {fileID: 6818158896501993091}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: defc81d5294666e41a01f1e01b81eb0b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ExitDoorInteract
 --- !u!1 &970996785
 GameObject:
   m_ObjectHideFlags: 0
@@ -972,7 +1011,7 @@ PrefabInstance:
     - target: {fileID: 3152764459868644542, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
       propertyPath: targetDoor
       value: 
-      objectReference: {fileID: 970243872}
+      objectReference: {fileID: 663475935}
     - target: {fileID: 3152764459868644542, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
       propertyPath: targetBackground
       value: 
@@ -986,17 +1025,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
---- !u!114 &1046296450 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3152764459868644542, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
-  m_PrefabInstance: {fileID: 995242749}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: defc81d5294666e41a01f1e01b81eb0b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ExitDoorInteract
 --- !u!1 &1161793958
 GameObject:
   m_ObjectHideFlags: 0
@@ -1033,28 +1061,6 @@ Transform:
   - {fileID: 2054327601}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1168598385 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3152764459868644542, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
-  m_PrefabInstance: {fileID: 641786375}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: defc81d5294666e41a01f1e01b81eb0b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ExitDoorInteract
---- !u!114 &1310789731 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3152764459868644542, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
-  m_PrefabInstance: {fileID: 803555526}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: defc81d5294666e41a01f1e01b81eb0b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ExitDoorInteract
 --- !u!1 &1363541881
 GameObject:
   m_ObjectHideFlags: 0
@@ -1248,7 +1254,7 @@ PrefabInstance:
     - target: {fileID: 3152764459868644542, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
       propertyPath: targetDoor
       value: 
-      objectReference: {fileID: 1310789731}
+      objectReference: {fileID: 641149834}
     - target: {fileID: 3152764459868644542, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
       propertyPath: targetBackground
       value: 
@@ -1258,25 +1264,26 @@ PrefabInstance:
       value: VaultToHallway
       objectReference: {fileID: 0}
     - target: {fileID: 5319639219895429608, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
+      propertyPath: m_Size.x
+      value: 2.0803125
+      objectReference: {fileID: 0}
+    - target: {fileID: 5319639219895429608, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
+      propertyPath: m_Size.y
+      value: 5.17
+      objectReference: {fileID: 0}
+    - target: {fileID: 5319639219895429608, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 4443041355832543892, guid: 8a9660f8045ff224aa8d4b8fa41d801c, type: 3}
+    - target: {fileID: 5319639219895429608, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
---- !u!114 &1691223006 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3152764459868644542, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
-  m_PrefabInstance: {fileID: 1538523289}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: defc81d5294666e41a01f1e01b81eb0b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ExitDoorInteract
 --- !u!1 &1783295863
 GameObject:
   m_ObjectHideFlags: 0
@@ -1321,6 +1328,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vent
       objectReference: {fileID: 0}
+    - target: {fileID: 2189705295723236485, guid: ca0f3fbaaad2b9c419cfbb516a19bc43, type: 3}
+      propertyPath: interactPrompt
+      value: 
+      objectReference: {fileID: 674978501}
     - target: {fileID: 2415203227656035301, guid: ca0f3fbaaad2b9c419cfbb516a19bc43, type: 3}
       propertyPath: m_LocalPosition.x
       value: 12.3
@@ -1361,11 +1372,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6553926601512700314, guid: ca0f3fbaaad2b9c419cfbb516a19bc43, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 60
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ca0f3fbaaad2b9c419cfbb516a19bc43, type: 3}
+--- !u!114 &1886473744 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3152764459868644542, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
+  m_PrefabInstance: {fileID: 995242749}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: defc81d5294666e41a01f1e01b81eb0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExitDoorInteract
 --- !u!4 &2054327601 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1418624142286330980, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
@@ -1585,7 +1611,7 @@ PrefabInstance:
     - target: {fileID: 3152764459868644542, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
       propertyPath: targetDoor
       value: 
-      objectReference: {fileID: 1046296450}
+      objectReference: {fileID: 1886473744}
     - target: {fileID: 3152764459868644542, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
       propertyPath: nextSceneName
       value: HallwayScene

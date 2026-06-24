@@ -3,6 +3,8 @@ using UnityEngine;
 
 public abstract class BaseInteractable : MonoBehaviour, IInteractable
 {
+    [SerializeField] private GameObject interactPrompt;
+
     private bool playerNearby;
 
     // Subscribe to interact event
@@ -32,7 +34,7 @@ public abstract class BaseInteractable : MonoBehaviour, IInteractable
         if (collision.CompareTag("Player"))
         {
             playerNearby = true;
-            Debug.Log("Player can now interact with " + gameObject);
+            SetPromptVisible(true);
         }
     }
 
@@ -41,9 +43,15 @@ public abstract class BaseInteractable : MonoBehaviour, IInteractable
         if (collision.CompareTag("Player"))
         {
             playerNearby = false;
-            Debug.Log("Player can no longer interact with " + gameObject);
+            SetPromptVisible(false);
         }
     }
 
-
+    private void SetPromptVisible(bool visible)
+    {
+        if (interactPrompt != null)
+        {
+            interactPrompt.SetActive(visible);
+        }
+    }
 }
