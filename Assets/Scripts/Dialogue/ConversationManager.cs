@@ -15,6 +15,9 @@ public class ConversationManager : MonoBehaviour
     [Header("Input")]
     [SerializeField] private InputActionReference next;
 
+    [Header("End Conditions")]
+    [SerializeField] private LoseMenu loseMenu;
+
     private int currentIndex;
     private DialogueTyper activeBox;
     private bool waitingOnChoice;
@@ -31,8 +34,6 @@ public class ConversationManager : MonoBehaviour
 
     private void Start()
     {
-        InputManager.Instance.EnableUI();
-
         if (choiceCarousel == null)
         {
             Debug.LogError($"ChoiceCarousel not found.");
@@ -148,5 +149,8 @@ public class ConversationManager : MonoBehaviour
         choiceCarousel.Hide();
         activeBox = null;
         gameObject.SetActive(false);
+
+        // Default to Lose Menu
+        loseMenu.Show();
     }
 }

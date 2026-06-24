@@ -8,6 +8,7 @@ public class MainMenu : MonoBehaviour
     public void StartButton()
     {
         SceneManager.LoadScene("HeistScene");
+        InputManager.Instance.EnableGameplay();
     }
 
     public void QuitButton()
