@@ -35,7 +35,8 @@ public class Player : MonoBehaviour
     private void HandleMovement()
     {
         moveDir = move.action.ReadValue<float>();
-        transform.position += moveDir * Vector3.right * moveSpeed * Time.deltaTime;
+        Vector3 newPos = transform.position + moveDir * Vector3.right * moveSpeed * Time.deltaTime;
+        transform.position = ClampToCameraView(newPos);
 
         bool isMoving = moveDir != 0f;
         if (isMoving != wasMoving)
@@ -66,5 +67,23 @@ public class Player : MonoBehaviour
     {
         // Only change X position
         transform.position  = new Vector3(position.x, transform.position.y, 0); 
+    }
+
+    private Vector3 ClampToCameraView(Vector3 position)
+    {
+        if (Camera.main == null)
+        {
+            return position;
+        }
+
+        float camHeight = Camera.main.orthographicSize;
+        float camWidth = camHeight * Camera.main.aspect;
+
+        float minX = Camera.main.transform.position.x - camWidth;
+        float maxX = Camera.main.transform.position.x + camWidth;
+
+        position.x = Mathf.Clamp(position.x, minX, maxX);
+
+        return position;
     }
 }

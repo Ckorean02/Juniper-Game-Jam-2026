@@ -1,0 +1,39 @@
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+
+public class PauseMenu : MonoBehaviour
+{
+    [SerializeField] private InputActionReference pause;
+    [SerializeField] private GameObject container;
+
+    private void OnEnable()
+    {
+        pause.action.Enable();
+        pause.action.performed += OnPause;
+    }
+
+    private void OnDisable()
+    {
+        pause.action.performed -= OnPause;
+    }
+    private void OnPause(InputAction.CallbackContext obj)
+    {
+        container.SetActive(true);
+        Time.timeScale = 0;
+        InputManager.Instance.EnableUI();
+    }
+
+    public void ResumeButton()
+    {
+        container.SetActive(false);
+        Time.timeScale = 1;
+        InputManager.Instance.EnableGameplay();
+    }
+
+    public void MainMenuButton()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
+}
