@@ -8,6 +8,11 @@ using UnityEngine.EventSystems;
 // scrolling past the start/end of the list loops seamlessly. Snaps to center
 // one item at a time, and scales items based on distance from center for a
 // "pop" effect. Drives drag + scroll wheel input itself (no ScrollRect).
+//
+// The centered slot is the "selected" choice and is highlighted. Clicking any
+// slot scrolls it to center (selecting it) but does NOT confirm it. Confirming
+// is done externally by calling Confirm() (e.g. wired up from a separate UI
+// "Confirm" button's onClick), which locks in whichever choice is centered.
 public class ChoiceCarousel : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDragHandler, IScrollHandler
 {
     [Header("Refs")]
@@ -46,7 +51,14 @@ public class ChoiceCarousel : MonoBehaviour, IDragHandler, IBeginDragHandler, IE
     private bool dragging;
     private bool snapping;
     private float snapTarget;
-    
+
+    // True once the wheel is at rest exactly on a choice (not mid-drag or mid-snap-animation).
+    // Useful for an external Confirm button to gate its own interactable state.
+    public bool IsSettled => !dragging && !snapping;
+
+    // The choice currently centered in the wheel. Valid any time choices are shown.
+    public int SelectedChoiceIndex => choices != null ? Wrap(Mathf.RoundToInt(scrollOffset), choices.Length) : -1;
+
     private void Awake()
     {
         BuildSlotPool();
@@ -73,6 +85,18 @@ public class ChoiceCarousel : MonoBehaviour, IDragHandler, IBeginDragHandler, IE
 
         panel.SetActive(true);
         RefreshSlots(force: true);
+    }
+
+    // Locks in whichever choice is currently centered and fires the onPicked callback.
+    // Intended to be wired to a separate "Confirm" UI button's onClick.
+    public void Confirm()
+    {
+        if (choices == null || choices.Length == 0) return;
+        if (!IsSettled) return; // don't confirm while the wheel is still moving/snapping
+
+        DialogueChoice picked = choices[SelectedChoiceIndex];
+        onPicked?.Invoke(picked.nextLineIndex);
+        Hide();
     }
 
     private void BuildSlotPool()
@@ -113,9 +137,9 @@ public class ChoiceCarousel : MonoBehaviour, IDragHandler, IBeginDragHandler, IE
     public void OnDrag(PointerEventData eventData)
     {
         if (!dragging) return;
-        float delta = eventData.delta.y * dragSensitivity; // drag up -> reveal items below -> increases offset
-        scrollOffset -= delta;
-        //dragVelocity = -delta;
+        float delta = eventData.delta.y * dragSensitivity; // drag up -> content follows the drag upward, same sense as scroll
+        scrollOffset += delta;
+        //dragVelocity = delta;
     }
 
     public void OnEndDrag(PointerEventData eventData)
@@ -142,6 +166,7 @@ public class ChoiceCarousel : MonoBehaviour, IDragHandler, IBeginDragHandler, IE
     private void RefreshSlots(bool force)
     {
         int centerIndex = Mathf.RoundToInt(scrollOffset);
+        int selectedChoiceIndex = SelectedChoiceIndex;
 
         for (int s = 0; s < slots.Count; s++)
         {
@@ -168,27 +193,19 @@ public class ChoiceCarousel : MonoBehaviour, IDragHandler, IBeginDragHandler, IE
                 DialogueChoice choice = choices[choiceIndex];
                 slot.button.Setup(choice.choiceText, () => OnSlotClicked(choiceIndex, slotOffset));
             }
+
+            // Highlight whichever slot currently holds the selected/centered choice.
+            slot.button.SetHighlighted(choiceIndex == selectedChoiceIndex && Mathf.Abs(distanceFromCenter) < 0.5f);
         }
     }
 
+    // Clicking a slot just scrolls it to center (selecting it) - it never confirms by itself.
+    // Confirming a selection is always done via the separate Confirm() call.
     private void OnSlotClicked(int choiceIndex, int slotOffsetAtBindTime)
     {
-        // If the clicked slot isn't already centered, scroll it to center first
-        // instead of immediately confirming — feels intentional, like picking a wedge.
         int centerIndex = Mathf.RoundToInt(scrollOffset);
-        int currentChoiceIndex = Wrap(centerIndex, choices.Length);
-
-        if (currentChoiceIndex == choiceIndex && Mathf.Abs(scrollOffset - centerIndex) < 0.05f)
-        {
-            DialogueChoice picked = choices[choiceIndex];
-            onPicked?.Invoke(picked.nextLineIndex);
-            Hide();
-        }
-        else
-        {
-            scrollOffset = centerIndex + slotOffsetAtBindTime;
-            BeginSnap();
-        }
+        scrollOffset = centerIndex + slotOffsetAtBindTime;
+        BeginSnap();
     }
 
     private static int Wrap(int value, int length)
