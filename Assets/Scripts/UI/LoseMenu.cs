@@ -13,7 +13,7 @@ public class LoseMenu : MonoBehaviour
 
     public void RestartButton()
     {
-        SceneManager.LoadScene("HeistScene");
+        Loader.Load(Loader.Scene.HeistScene);
         InputManager.Instance.EnableGameplay();
     }
 }

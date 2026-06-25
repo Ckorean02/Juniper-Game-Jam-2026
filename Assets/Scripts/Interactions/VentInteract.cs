@@ -3,8 +3,15 @@ using UnityEngine.SceneManagement;
 
 public class VentInteract : BaseInteractable
 {
+    [TextArea(3,5)]
+    [SerializeField] private string interrogationDialogue;
+
     public override void Interact()
     {
-        SceneManager.LoadScene("InterrogationScene");
+        TransitionManager.Instance.DoTransition(new TransitionRequest
+        {
+            sceneName = "InterrogationScene",
+            dialogueLine = interrogationDialogue
+        });
     }
 }

@@ -14,12 +14,17 @@ public class ExitDoorInteract : BaseInteractable
             return;
         }
 
-        // Move player to other door
-        Vector3 spawnPoint = targetDoor.transform.position;
-        Player.Instance.TeleportTo(spawnPoint);
-
-        // Move camera to other background
-        MoveCamera();
+        TransitionManager.Instance.DoTransition(new TransitionRequest
+        {
+            // Same Scene - no sceneName set
+            onBlackScreen = () =>
+            {
+                // Move player to other door
+                Vector3 spawnPoint = targetDoor.transform.position;
+                Player.Instance.TeleportTo(spawnPoint);
+                MoveCamera();
+            }
+        });
     }
 
     private void MoveCamera()

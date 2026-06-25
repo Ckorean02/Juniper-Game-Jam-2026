@@ -105,6 +105,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2189705295723236485}
   m_SourcePrefab: {fileID: 100100000, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
+--- !u!1 &958584212298774174 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4568588379805462815, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
+  m_PrefabInstance: {fileID: 3615108118739257217}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &4746079608011345087 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8355874885421517630, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
@@ -122,3 +127,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82c6b2d4a9c8bfc4e8e31fb9c3764b27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VentInteract
+  interactPrompt: {fileID: 958584212298774174}
+  interrogationDialogue: 

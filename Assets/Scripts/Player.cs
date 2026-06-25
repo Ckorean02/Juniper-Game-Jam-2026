@@ -15,6 +15,7 @@ public class Player : MonoBehaviour
 
     private float moveDir;
     private bool wasMoving;
+    private bool isFrozen;
 
     private void Awake()
     {
@@ -29,6 +30,7 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
+        if (isFrozen) return;
         HandleMovement();
     }
 
@@ -66,7 +68,20 @@ public class Player : MonoBehaviour
     public void TeleportTo(Vector3 position)
     {
         // Only change X position
-        transform.position  = new Vector3(position.x, transform.position.y, 0); 
+        transform.position = new Vector3(position.x, transform.position.y, 0);
+    }
+
+    public void SetFrozen(bool frozen)
+    {
+        isFrozen = frozen;
+
+        if (frozen && wasMoving)
+        {
+            // Stop reporting movement immediately rather than leaving
+            // OnMovement stuck on "moving" while frozen.
+            OnMovement?.Invoke(false, 0f);
+            wasMoving = false;
+        }
     }
 
     private Vector3 ClampToCameraView(Vector3 position)

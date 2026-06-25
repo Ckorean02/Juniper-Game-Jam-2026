@@ -4,11 +4,18 @@ using UnityEngine.SceneManagement;
 public class MainMenu : MonoBehaviour
 {
     [SerializeField] private string itchGameURL = "https://g2ggames.itch.io/a-heist-worth-remembering";
-   
+
+    [TextArea(3,5)]
+    [SerializeField] private string startGameDialogue;
+
     public void StartButton()
     {
-        SceneManager.LoadScene("HeistScene");
-        InputManager.Instance.EnableGameplay();
+        TransitionManager.Instance.DoTransition(new TransitionRequest
+        {
+            sceneName = "HeistScene",
+            dialogueLine = startGameDialogue
+        });
+
     }
 
     public void QuitButton()
