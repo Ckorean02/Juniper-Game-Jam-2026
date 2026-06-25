@@ -4,7 +4,7 @@ public class VaultDoor : BaseInteractable
 {
     [SerializeField] private GameObject targetDoor;
     [SerializeField] private Transform targetBackground;
-    [SerializeField] private VaultLock vaultLockPanel;
+    [SerializeField] private VaultLockUI vaultLockUI;
 
     public bool isLocked = true;
 
@@ -14,7 +14,7 @@ public class VaultDoor : BaseInteractable
         if (isLocked)
         {
             // Show the lock UI
-            vaultLockPanel.Show();
+            vaultLockUI.OpenLockUI();
         }
         else
         {

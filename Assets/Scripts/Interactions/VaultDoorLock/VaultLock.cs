@@ -15,7 +15,7 @@ public class VaultLock : MonoBehaviour
     [Header("Events")]
     public UnityEvent onUnlocked;
 
-    public GameObject lockUIPanel;   // the popup UI, gets hidden on unlock
+    public VaultLockUI vaultLockUI;   // the popup UI, gets hidden on unlock
     public VaultDoor vaultDoor;      // the door this lock controls
 
     private bool unlocked = false;
@@ -65,7 +65,8 @@ public class VaultLock : MonoBehaviour
         unlocked = true;
         onUnlocked?.Invoke();
 
-        Hide();
+        if (vaultLockUI != null)
+            vaultLockUI.RequestClose();
 
         if (vaultDoor != null)
             vaultDoor.SetUnlocked(true);
@@ -75,24 +76,6 @@ public class VaultLock : MonoBehaviour
     public void ResetLockState()
     {
         unlocked = false;
-    }
-
-    public void Show()
-    {
-        if (lockUIPanel != null)
-            lockUIPanel.SetActive(true);
-
-        // Freeze Player Movement
-        Player.Instance.SetFrozen(true);
-    }
-
-    public void Hide()
-    {
-        if (lockUIPanel != null)
-            lockUIPanel.SetActive(false);
-
-        // Unfreeze Player Movement
-        Player.Instance.SetFrozen(false);
     }
 
 }

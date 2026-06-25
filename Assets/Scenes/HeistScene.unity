@@ -414,7 +414,7 @@ MonoBehaviour:
   interactPrompt: {fileID: 393986944}
   targetDoor: {fileID: 1735143913}
   targetBackground: {fileID: 1783295864}
-  vaultLockPanel: {fileID: 1029886073}
+  vaultLockUI: {fileID: 1029886075}
   isLocked: 1
 --- !u!1 &519420028
 GameObject:
@@ -1194,6 +1194,7 @@ GameObject:
   - component: {fileID: 1029886072}
   - component: {fileID: 1029886074}
   - component: {fileID: 1029886073}
+  - component: {fileID: 1029886075}
   m_Layer: 0
   m_Name: VaultLockPanel
   m_TagString: Untagged
@@ -1241,7 +1242,7 @@ MonoBehaviour:
   onUnlocked:
     m_PersistentCalls:
       m_Calls: []
-  lockUIPanel: {fileID: 1029886071}
+  vaultLockUI: {fileID: 1029886075}
   vaultDoor: {fileID: 443430792}
 --- !u!222 &1029886074
 CanvasRenderer:
@@ -1251,6 +1252,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1029886071}
   m_CullTransparentMesh: 1
+--- !u!114 &1029886075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1029886071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73936e499bcd0d14bb5a1aefc30b3897, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VaultLockUI
+  lockUIPanel: {fileID: 1029886071}
+  close: {fileID: -7205980483259217943, guid: 7cfeed6c1bfd151488dfe021e2e8ebab, type: 3}
 --- !u!1 &1108160305
 GameObject:
   m_ObjectHideFlags: 0
@@ -2867,12 +2882,12 @@ SceneRoots:
   m_Roots:
   - {fileID: 519420032}
   - {fileID: 619394802}
+  - {fileID: 1363541885}
   - {fileID: 1382974356}
   - {fileID: 8140338722807613713}
   - {fileID: 1161793959}
   - {fileID: 2163827805474024471}
   - {fileID: 1837532874}
-  - {fileID: 1363541885}
   - {fileID: 761748323}
   - {fileID: 8521020909832312538}
   - {fileID: 2103441024}

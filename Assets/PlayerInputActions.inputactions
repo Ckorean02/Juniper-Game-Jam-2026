@@ -137,6 +137,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Close",
+                    "type": "Button",
+                    "id": "6e9ef1da-fb3e-4350-aa9d-d5572292e849",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -153,12 +162,12 @@
                 },
                 {
                     "name": "",
-                    "id": "67a60911-562e-4a77-915e-c5c219b40e37",
-                    "path": "<Mouse>/leftButton",
+                    "id": "3776c7aa-1011-451d-8804-f88d6a2b08d8",
+                    "path": "<Keyboard>/escape",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Next",
+                    "action": "Close",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
