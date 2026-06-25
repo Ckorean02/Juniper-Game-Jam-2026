@@ -34,7 +34,11 @@ public class PauseMenu : MonoBehaviour
 
     public void MainMenuButton()
     {
-        Loader.Load(Loader.Scene.MainMenuScene);
+        TransitionManager.Instance.DoTransition(new TransitionRequest
+        {
+            sceneName = "MainMenu",
+        });
+
         Time.timeScale = 1;
     }
 }

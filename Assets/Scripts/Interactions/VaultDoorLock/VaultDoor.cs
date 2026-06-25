@@ -1,9 +1,26 @@
 using UnityEngine;
 
-/// Minimal example door behavior - swap with whatever your door system already does.
-public class VaultDoor : MonoBehaviour
+public class VaultDoor : BaseInteractable
 {
+    [SerializeField] private GameObject targetDoor;
+    [SerializeField] private Transform targetBackground;
+    [SerializeField] private VaultLock vaultLockPanel;
+
     public bool isLocked = true;
+
+
+    public override void Interact()
+    {
+        if (isLocked)
+        {
+            // Show the lock UI
+            vaultLockPanel.Show();
+        }
+        else
+        {
+            OpenDoor();
+        }
+    }
 
     public void SetUnlocked(bool unlockedState)
     {
@@ -12,15 +29,33 @@ public class VaultDoor : MonoBehaviour
         // GetComponent<Animator>().SetBool("IsLocked", isLocked);
     }
 
-    public void TryOpen()
+    private void OpenDoor()
     {
-        if (isLocked)
+        if (targetDoor == null || targetBackground == null)
         {
-            // maybe show the lock UI again
+            Debug.LogWarning($"{name} has no target door or background assigned.", this);
+            return;
         }
-        else
+
+        TransitionManager.Instance.DoTransition(new TransitionRequest
         {
-            // normal door open behavior
-        }
+            // Same Scene - no sceneName set
+            onBlackScreen = () =>
+            {
+                // Move player to other door
+                Vector3 spawnPoint = targetDoor.transform.position;
+                Player.Instance.TeleportTo(spawnPoint);
+                MoveCamera();
+            }
+        });
+    }
+
+    private void MoveCamera()
+    {
+        float targetX = targetBackground.transform.position.x;
+        float targetY = targetBackground.transform.position.y;
+        float targetZ = Camera.main.transform.position.z;
+
+        Camera.main.transform.position = new Vector3(targetX, targetY, targetZ);
     }
 }

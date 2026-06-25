@@ -14,41 +14,54 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ConversationSO
   lines:
   - speaker: 0
-    text: You have the right to remain silent
+    text: You have the right to remain silent, though I sincerely hope you don't
+      exercise it.
     nextLineIndex: 1
     choices: []
   - speaker: 0
-    text: Anything you say can and will be used against you
+    text: Anything you say can and will be used against you... anything you don't
+      say will also be used against you.
     nextLineIndex: 2
     choices: []
   - speaker: 1
-    text: Hey, isn't this a violation of my rig-
+    text: Why do I feel like you're violating my rig-
     nextLineIndex: 3
     choices: []
   - speaker: 0
-    text: FIRST QUESTION
+    text: ZIP IT! We know it was you who robbed the bank. Scum like you sicken me.
     nextLineIndex: 4
     choices: []
-  - speaker: 0
-    text: Where were you yesterday at 8pm?
-    nextLineIndex: -1
-    choices:
-    - choiceText: Home
-      nextLineIndex: 5
-    - choiceText: Bank
-      nextLineIndex: 6
-    - choiceText: Your mom's house
-      nextLineIndex: 5
-    - choiceText: Beach
-      nextLineIndex: 5
-    - choiceText: School
-      nextLineIndex: 5
-  - speaker: 0
-    text: Wrong answer buddy. You're going to the slammer.
-    nextLineIndex: -1
+  - speaker: 1
+    text: Your mustache sickens me.
+    nextLineIndex: 5
     choices: []
   - speaker: 0
-    text: Hmm... Alright hot shot. You're free to go.
+    text: 'Take this seriously. If your story doesn''t check out, if you slip up
+      once, if you even BREATHE wrong... You''re done for. '
+    nextLineIndex: 6
+    choices: []
+  - speaker: 0
+    text: First Question...
+    nextLineIndex: 7
+    choices: []
+  - speaker: 0
+    text: Where were you on the night of June 26th?
+    nextLineIndex: -1
+    choices:
+    - choiceText: Your mom's
+      nextLineIndex: 8
+    - choiceText: Home
+      nextLineIndex: 8
+    - choiceText: School
+      nextLineIndex: 8
+    - choiceText: Not the Bank
+      nextLineIndex: 8
+  - speaker: 0
+    text: ...
+    nextLineIndex: 9
+    choices: []
+  - speaker: 0
+    text: Alright, that's it. You're going to jail for a looooong time.
     nextLineIndex: -1
     choices: []
   startLineIndex: 0

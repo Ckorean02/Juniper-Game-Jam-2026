@@ -10,11 +10,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 471980847577488029, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 60
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 979217822125362200, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 60
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1047407114204997740, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
       propertyPath: m_Size.x
@@ -42,11 +42,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1418624142286330980, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 12.3
+      value: 72
       objectReference: {fileID: 0}
     - target: {fileID: 1418624142286330980, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -7.26
+      value: -7.5
       objectReference: {fileID: 0}
     - target: {fileID: 1418624142286330980, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
       propertyPath: m_LocalPosition.z
@@ -105,9 +105,9 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2189705295723236485}
   m_SourcePrefab: {fileID: 100100000, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
---- !u!1 &958584212298774174 stripped
+--- !u!1 &599562806761063519 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 4568588379805462815, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
+  m_CorrespondingSourceObject: {fileID: 4213507349065892830, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
   m_PrefabInstance: {fileID: 3615108118739257217}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &4746079608011345087 stripped
@@ -127,5 +127,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82c6b2d4a9c8bfc4e8e31fb9c3764b27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VentInteract
-  interactPrompt: {fileID: 958584212298774174}
-  interrogationDialogue: 
+  interactPrompt: {fileID: 599562806761063519}
+  interrogationDialogue: "June 27th: Interrogation\n\nWithout raising any alarms,
+    you've managed to escape with your prize, but you're not out of the woods yet.\n\nDNA
+    evidence points to you as the number one suspect and investigators have brought
+    you in for questioning. \n\nYou can still get out of this by spinning a believable
+    alibi... just don't let them catch you in a lie. "

@@ -1,8 +1,16 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Events;
+using UnityEngine.UI;
+
+/// Serializable wrapper so OnDigitChanged shows up configurable in the Inspector,
+/// with the int (new digit) parameter exposed to hook up things like a click SFX.
+[System.Serializable]
+public class IntUnityEvent : UnityEvent<int> { }
 
 /// Attach to each ring's RectTransform (the rotating Image).
 /// Handles drag-to-rotate input and snaps to the nearest digit on release.
+/// Fires OnDigitChanged whenever the snapped digit changes.
 public class CombinationRing : MonoBehaviour, IDragHandler, IPointerDownHandler, IPointerUpHandler
 {
     [Header("Setup")]
@@ -15,8 +23,11 @@ public class CombinationRing : MonoBehaviour, IDragHandler, IPointerDownHandler,
     [Tooltip("Flip if clockwise drag should DECREASE the number instead of increase")]
     public bool invertDirection = false;
 
+    [Header("Events")]
+    [Tooltip("Fires with the new digit whenever the ring snaps to a different value. Hook up a click SFX here.")]
+    public IntUnityEvent OnDigitChanged;
+
     private RectTransform rt;
-    private RectTransform canvasRect;
     private Vector2 lastDragDir;
     private bool dragging;
 
@@ -25,8 +36,8 @@ public class CombinationRing : MonoBehaviour, IDragHandler, IPointerDownHandler,
     void Awake()
     {
         rt = GetComponent<RectTransform>();
-        canvasRect = rt.root.GetComponent<RectTransform>();
-        UpdateDigitFromAngle();
+
+        CurrentDigit = CalculateDigitFromAngle();
     }
 
     public void OnPointerDown(PointerEventData eventData)
@@ -41,7 +52,6 @@ public class CombinationRing : MonoBehaviour, IDragHandler, IPointerDownHandler,
 
         Vector2 currentDir = GetDirectionFromCenter(eventData.position);
 
-        // Signed angle between last and current pointer direction relative to ring center
         float deltaAngle = Vector2.SignedAngle(lastDragDir, currentDir);
         if (invertDirection) deltaAngle = -deltaAngle;
 
@@ -69,10 +79,16 @@ public class CombinationRing : MonoBehaviour, IDragHandler, IPointerDownHandler,
         float snapped = Mathf.Round(current / step) * step;
 
         rt.localEulerAngles = new Vector3(0, 0, snapped);
-        UpdateDigitFromAngle();
+
+        int newDigit = CalculateDigitFromAngle();
+        if (newDigit != CurrentDigit)
+        {
+            CurrentDigit = newDigit;
+            OnDigitChanged?.Invoke(CurrentDigit);
+        }
     }
 
-    private void UpdateDigitFromAngle()
+    private int CalculateDigitFromAngle()
     {
         float step = 360f / segmentCount;
         float angle = NormalizeAngle(rt.localEulerAngles.z - angleOffset);
@@ -82,7 +98,7 @@ public class CombinationRing : MonoBehaviour, IDragHandler, IPointerDownHandler,
 
         // Clockwise rotation visually DECREASES Unity's z angle (z is counter-clockwise positive),
         // so we flip here to make clockwise = increasing digit, matching how a real dial reads.
-        CurrentDigit = invertDirection ? index : (segmentCount - index) % segmentCount;
+        return invertDirection ? index : (segmentCount - index) % segmentCount;
     }
 
     private float NormalizeAngle(float angle)
@@ -98,12 +114,12 @@ public class CombinationRing : MonoBehaviour, IDragHandler, IPointerDownHandler,
         float step = 360f / segmentCount;
         float delta = invertDirection ? -direction * step : direction * step;
         rt.localEulerAngles = new Vector3(0, 0, rt.localEulerAngles.z + delta);
-        UpdateDigitFromAngle();
-    }
 
-    void LateUpdate()
-    {
-        // Keep digit in sync even mid-drag, useful if you want live UI feedback (e.g. a text label)
-        if (!dragging) UpdateDigitFromAngle();
+        int newDigit = CalculateDigitFromAngle();
+        if (newDigit != CurrentDigit)
+        {
+            CurrentDigit = newDigit;
+            OnDigitChanged?.Invoke(CurrentDigit);
+        }
     }
 }
