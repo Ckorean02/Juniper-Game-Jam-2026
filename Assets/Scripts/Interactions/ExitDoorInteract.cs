@@ -3,7 +3,7 @@ using UnityEngine.UIElements;
 
 public class ExitDoorInteract : BaseInteractable
 {
-    [SerializeField] private ExitDoorInteract targetDoor;
+    [SerializeField] private GameObject targetDoor;
     [SerializeField] private Transform targetBackground;
 
     public override void Interact()
