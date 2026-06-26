@@ -202,7 +202,7 @@ MonoBehaviour:
     choices: []
   - speaker: 0
     text: You're free to go.
-    nextLineIndex: -1
+    nextLineIndex: -2
     choices: []
   - speaker: 0
     text: ...
@@ -225,9 +225,9 @@ MonoBehaviour:
       was on break the whole time you were there. You don't even have an account!
     nextLineIndex: 47
     choices: []
-  - speaker: 0
-    text: I was filing bankruptcy.
-    nextLineIndex: -1
+  - speaker: 1
+    text: I was filing bankruptcy?
+    nextLineIndex: 35
     choices: []
   - speaker: 0
     text: Bankruptcy?? With that fancy new lambo we found at your residence? Ha,
@@ -245,7 +245,7 @@ MonoBehaviour:
     choices: []
   - speaker: 0
     text: I-It's a bank... Not even a big one...
-    nextLineIndex: -1
+    nextLineIndex: 30
     choices: []
   - speaker: 0
     text: Who told you?? The only person there was the guard... and he was ASLEEP.
@@ -285,3 +285,4 @@ MonoBehaviour:
     nextLineIndex: -1
     choices: []
   startLineIndex: 0
+  correctLineIndices: 080000000d0000000f00000011000000160000001a000000

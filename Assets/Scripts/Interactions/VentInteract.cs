@@ -15,11 +15,23 @@ public class VentInteract : BaseInteractable
     {
         if (GameFlags.moneyTaken)
         {
-            TransitionManager.Instance.DoTransition(new TransitionRequest
+            if (!GameFlags.interrogationUnlocked)
             {
-                sceneName = "InterrogationScene",
-                dialogueLine = interrogationDialogue
-            });
+                TransitionManager.Instance.DoTransition(new TransitionRequest
+                {
+                    sceneName = "InterrogationScene",
+                    dialogueLine = interrogationDialogue
+                });
+
+                GameFlags.interrogationUnlocked = true;
+            }
+            else
+            {
+                TransitionManager.Instance.DoTransition(new TransitionRequest
+                {
+                    sceneName = "InterrogationScene",
+                });
+            }
         }
         else
         {

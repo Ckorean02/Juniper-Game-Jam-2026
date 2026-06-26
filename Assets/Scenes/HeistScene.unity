@@ -791,7 +791,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 3.18, y: 1.56}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &380369368
 MonoBehaviour:
@@ -813,7 +813,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ESCAPE
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -822,8 +822,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -846,7 +846,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -857,7 +857,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 0
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -1520,11 +1520,11 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 380369367}
-  m_Father: {fileID: 1780728351}
+  m_Father: {fileID: 266407562}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 0, y: 5}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &774923677
@@ -3168,11 +3168,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3966308052216517331, guid: b3dd0af57d35232469873bceecefd6dc, type: 3}
   m_PrefabInstance: {fileID: 1538523289}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &1780728351 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3246937132860842049, guid: ca0f3fbaaad2b9c419cfbb516a19bc43, type: 3}
-  m_PrefabInstance: {fileID: 1837532874}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1783295863
 GameObject:
   m_ObjectHideFlags: 0
@@ -3265,6 +3260,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2189705295723236485, guid: ca0f3fbaaad2b9c419cfbb516a19bc43, type: 3}
+      propertyPath: ventText
+      value: 
+      objectReference: {fileID: 380369368}
+    - target: {fileID: 2189705295723236485, guid: ca0f3fbaaad2b9c419cfbb516a19bc43, type: 3}
       propertyPath: interrogationDialogue
       value: "You've managed to escape with your prize, but you're not out of the
         woods yet.\n\nDNA evidence points to you as a key suspect and investigators
@@ -3281,11 +3280,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2415203227656035301, guid: ca0f3fbaaad2b9c419cfbb516a19bc43, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 9.230769
+      value: 8.42
       objectReference: {fileID: 0}
     - target: {fileID: 2415203227656035301, guid: ca0f3fbaaad2b9c419cfbb516a19bc43, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -5.769231
+      value: -5.57
       objectReference: {fileID: 0}
     - target: {fileID: 2415203227656035301, guid: ca0f3fbaaad2b9c419cfbb516a19bc43, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3375,8 +3374,8 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: 2818166702117219426, guid: ca0f3fbaaad2b9c419cfbb516a19bc43, type: 3}
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 3246937132860842049, guid: ca0f3fbaaad2b9c419cfbb516a19bc43, type: 3}
-      insertIndex: -1
+    - targetCorrespondingSourceObject: {fileID: 2415203227656035301, guid: ca0f3fbaaad2b9c419cfbb516a19bc43, type: 3}
+      insertIndex: 2
       addedObject: {fileID: 774923676}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ca0f3fbaaad2b9c419cfbb516a19bc43, type: 3}
@@ -4213,6 +4212,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4337784066938424, guid: bf9687f6e1bd0aa41b670a3465db7eac, type: 3}
+      propertyPath: speech
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 385176931479175706, guid: bf9687f6e1bd0aa41b670a3465db7eac, type: 3}
       propertyPath: m_Name
       value: Player

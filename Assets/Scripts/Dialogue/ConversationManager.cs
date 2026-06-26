@@ -17,6 +17,11 @@ public class ConversationManager : MonoBehaviour
 
     [Header("End Conditions")]
     [SerializeField] private LoseMenu loseMenu;
+    [SerializeField] private WinMenu winMenu;
+
+    // Sentinel values for nextLineIndex, matching DialogueLine/DialogueChoice convention
+    private const int EndLose = -1;
+    private const int EndWin = -2;
 
     private int currentIndex;
     private DialogueTyper activeBox;
@@ -72,7 +77,11 @@ public class ConversationManager : MonoBehaviour
     public void BeginConversation(ConversationSO newConversation)
     {
         conversation = newConversation;
-        currentIndex = conversation.startLineIndex;
+
+        int resumeIndex = GameFlags.ConversationResumeIndex;
+        bool hasResumePoint = resumeIndex >= 0 && conversation.IsValidIndex(resumeIndex);
+
+        currentIndex = hasResumePoint ? resumeIndex : conversation.startLineIndex;
         ShowLine(currentIndex);
     }
 
@@ -88,9 +97,15 @@ public class ConversationManager : MonoBehaviour
             return;
         }
 
+        if (current.nextLineIndex == EndWin)
+        {
+            EndConversation(won: true);
+            return;
+        }
+
         if (current.nextLineIndex < 0 || !conversation.IsValidIndex(current.nextLineIndex))
         {
-            EndConversation();
+            EndConversation(won: false);
             return;
         }
 
@@ -104,18 +119,24 @@ public class ConversationManager : MonoBehaviour
         {
             Debug.LogError($"ConversationManager: line index {index} is out of range " +
                             $"(conversation has {conversation.lines.Length} lines). Ending conversation.");
-            EndConversation();
+            EndConversation(won: false);
             return;
         }
 
         DialogueLine line = conversation.lines[index];
+
+        if (conversation.IsCorrectCheckpoint(index))
+        {
+            GameFlags.ConversationResumeIndex = index;
+        }
+
         DialogueTyper speakerBox = line.speaker == Speaker.Officer ? officerBox : playerBox;
         DialogueTyper otherBox = line.speaker == Speaker.Officer ? playerBox : officerBox;
 
         otherBox.Clear();
         otherBox.gameObject.SetActive(false);
 
-       // choiceCarousel.Hide();
+        // choiceCarousel.Hide();
         waitingOnChoice = false;
         activeBox = speakerBox;
         speakerBox.Play(line.text);
@@ -132,9 +153,15 @@ public class ConversationManager : MonoBehaviour
     {
         waitingOnChoice = false;
 
+        if (nextLineIndex == EndWin)
+        {
+            EndConversation(won: true);
+            return;
+        }
+
         if (nextLineIndex < 0 || !conversation.IsValidIndex(nextLineIndex))
         {
-            EndConversation();
+            EndConversation(won: false);
             return;
         }
 
@@ -142,7 +169,7 @@ public class ConversationManager : MonoBehaviour
         ShowLine(currentIndex);
     }
 
-    private void EndConversation()
+    private void EndConversation(bool won)
     {
         officerBox.gameObject.SetActive(false);
         playerBox.gameObject.SetActive(false);
@@ -150,7 +177,13 @@ public class ConversationManager : MonoBehaviour
         activeBox = null;
         gameObject.SetActive(false);
 
-        // Default to Lose Menu
-        loseMenu.Show();
+        if (won)
+        {
+            winMenu.Show();
+        }
+        else
+        {
+            loseMenu.Show();
+        }
     }
 }
