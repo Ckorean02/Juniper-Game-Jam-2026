@@ -106,7 +106,7 @@ MonoBehaviour:
       nextLineIndex: 36
     - choiceText: Got Lost
       nextLineIndex: 38
-    - choiceText: Told Me To
+    - choiceText: Was Told To
       nextLineIndex: 39
   - speaker: 1
     text: I was umm... also looking for my friend who works there!
@@ -129,6 +129,8 @@ MonoBehaviour:
       nextLineIndex: 40
     - choiceText: Rob Banks
       nextLineIndex: 29
+    - choiceText: John A.
+      nextLineIndex: 40
   - speaker: 0
     text: Ah... I see. Heard he got employee of the month recently. Although, why'd
       you come by when he wasn't even there?

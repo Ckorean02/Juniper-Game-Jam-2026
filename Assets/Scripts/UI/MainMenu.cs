@@ -16,6 +16,7 @@ public class MainMenu : MonoBehaviour
             dialogueLine = startGameDialogue
         });
 
+        GameFlags.ResetFlags();
     }
 
     public void QuitButton()

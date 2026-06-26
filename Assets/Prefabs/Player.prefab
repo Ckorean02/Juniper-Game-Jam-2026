@@ -50,6 +50,7 @@ MonoBehaviour:
   moveSpeed: 10
   move: {fileID: -6620940938994630284, guid: 7cfeed6c1bfd151488dfe021e2e8ebab, type: 3}
   interact: {fileID: -8790792556209593185, guid: 7cfeed6c1bfd151488dfe021e2e8ebab, type: 3}
+  speech: {fileID: 0}
 --- !u!50 &5457785737753145484
 Rigidbody2D:
   serializedVersion: 5

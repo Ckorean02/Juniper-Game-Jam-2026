@@ -6,12 +6,9 @@ public class VaultDoor : BaseInteractable
     [SerializeField] private Transform targetBackground;
     [SerializeField] private VaultLockUI vaultLockUI;
 
-    public bool isLocked = true;
-
-
     public override void Interact()
     {
-        if (isLocked)
+        if (!GameFlags.vaultUnlocked)
         {
             // Show the lock UI
             vaultLockUI.OpenLockUI();
@@ -24,7 +21,7 @@ public class VaultDoor : BaseInteractable
 
     public void SetUnlocked(bool unlockedState)
     {
-        isLocked = !unlockedState;
+        GameFlags.vaultUnlocked = unlockedState;
         // Hook into your existing door open/close logic here, e.g.:
         // GetComponent<Animator>().SetBool("IsLocked", isLocked);
     }

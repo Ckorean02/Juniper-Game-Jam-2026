@@ -3,8 +3,15 @@ using UnityEngine;
 public class MoneyPileInteract : BaseInteractable
 {
     [SerializeField] private GameObject moneyPileObject;
+
+    private void Start()
+    {
+        moneyPileObject.SetActive(!GameFlags.moneyTaken);
+    }
+
     public override void Interact()
     {
-        Destroy(moneyPileObject);
+        moneyPileObject.SetActive(false);
+        GameFlags.moneyTaken = true;
     }
 }

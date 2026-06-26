@@ -1977,6 +1977,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 314064715}
     m_Modifications:
+    - target: {fileID: 608650895502161746, guid: d7b3cc056a2acd749a4bb59c0db7e449, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4911675920317740717, guid: d7b3cc056a2acd749a4bb59c0db7e449, type: 3}
       propertyPath: m_Name
       value: PauseMenu
