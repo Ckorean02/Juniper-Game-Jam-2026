@@ -171,13 +171,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
   itchGameURL: https://g2ggames.itch.io/a-heist-worth-remembering
-  startGameDialogue: 'June 26th: The Night of the Heist
+  startGameDialogue: 'The Night of the Heist
 
 
-    Everything is ready
-    to go. The guards are currently on break, alarm systems are disabled, the plan
-    is perfect. All you have to do is walk right in, find the vault code, and clean
-    house. Should be quick and easy...'
+    Everything is ready to go. The
+    guards is currently asleep, alarm systems are disabled, the plan is perfect.
+    All you have to do is walk right in, find the vault code, and clean house. Should
+    be quick and easy...'
 --- !u!1 &138296282
 GameObject:
   m_ObjectHideFlags: 0

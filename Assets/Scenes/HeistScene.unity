@@ -2014,6 +2014,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vent
       objectReference: {fileID: 0}
+    - target: {fileID: 2189705295723236485, guid: ca0f3fbaaad2b9c419cfbb516a19bc43, type: 3}
+      propertyPath: interrogationDialogue
+      value: "You've managed to escape with your prize, but you're not out of the
+        woods yet.\n\nDNA evidence points to you as a key suspect and investigators
+        have brought you in for questioning. \n\nYou can still get out of this by
+        spinning a believable alibi... just don't let them catch you in a lie. "
+      objectReference: {fileID: 0}
     - target: {fileID: 2415203227656035301, guid: ca0f3fbaaad2b9c419cfbb516a19bc43, type: 3}
       propertyPath: m_LocalPosition.x
       value: 72
