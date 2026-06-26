@@ -24,7 +24,7 @@ MonoBehaviour:
     nextLineIndex: 2
     choices: []
   - speaker: 1
-    text: Why do I feel like you're violating my rig-
+    text: "Why do I feel like you're violating my rig\u2013"
     nextLineIndex: 3
     choices: []
   - speaker: 0
@@ -45,23 +45,240 @@ MonoBehaviour:
     nextLineIndex: 7
     choices: []
   - speaker: 0
-    text: Where were you on the night of June 26th?
+    text: Where were you last night?
     nextLineIndex: -1
     choices:
+    - choiceText: Lock Bank
+      nextLineIndex: 31
     - choiceText: Your mom's
-      nextLineIndex: 8
-    - choiceText: Home
-      nextLineIndex: 8
-    - choiceText: School
-      nextLineIndex: 8
+      nextLineIndex: 29
+    - choiceText: Spinning Bank
+      nextLineIndex: 31
     - choiceText: Not the Bank
+      nextLineIndex: 31
+    - choiceText: Serious Bank
       nextLineIndex: 8
+    - choiceText: Fells Wargo
+      nextLineIndex: 31
   - speaker: 0
-    text: ...
+    text: "That one was a freebie. At least you\u2019re not dumb enough to lie to
+      my face."
     nextLineIndex: 9
     choices: []
+  - speaker: 1
+    text: "*GASP* I would neeever\u2026"
+    nextLineIndex: 10
+    choices: []
   - speaker: 0
-    text: Alright, that's it. You're going to jail for a looooong time.
+    text: ...
+    nextLineIndex: 11
+    choices: []
+  - speaker: 0
+    text: "We\u2019re only just getting started. Next question."
+    nextLineIndex: 12
+    choices: []
+  - speaker: 0
+    text: What were you doing at the bank yesterday?
+    nextLineIndex: -1
+    choices:
+    - choiceText: Withdrawal
+      nextLineIndex: 33
+    - choiceText: Job Application
+      nextLineIndex: 13
+    - choiceText: Deposit
+      nextLineIndex: 33
+    - choiceText: Robbing It
+      nextLineIndex: 29
+    - choiceText: Bankruptcy
+      nextLineIndex: 34
+  - speaker: 1
+    text: I wanted to apply for a job. I heard they were hiring recently.
+    nextLineIndex: 14
+    choices: []
+  - speaker: 0
+    text: "Hmm\u2026 that is true... Though if that\u2019s the case, then why were
+      your footprints found in the back hallway? You had no reason to be there."
+    nextLineIndex: -1
+    choices:
+    - choiceText: Friend
+      nextLineIndex: 15
+    - choiceText: Bathroom
+      nextLineIndex: 36
+    - choiceText: Got Lost
+      nextLineIndex: 38
+    - choiceText: Told Me To
+      nextLineIndex: 39
+  - speaker: 1
+    text: I was umm... also looking for my friend who works there!
+    nextLineIndex: 16
+    choices: []
+  - speaker: 0
+    text: HAHAHA, yeah right. Friends? You? Alright hot shot, what's the name of
+      this so-called "friend" of yours then?
+    nextLineIndex: -1
+    choices:
+    - choiceText: Juniper
+      nextLineIndex: 40
+    - choiceText: John B.
+      nextLineIndex: 17
+    - choiceText: John C.
+      nextLineIndex: 40
+    - choiceText: Edward Ous
+      nextLineIndex: 29
+    - choiceText: Cal H.
+      nextLineIndex: 40
+  - speaker: 0
+    text: Ah... I see. Heard he got employee of the month recently. Although, why'd
+      you come by when he wasn't even there?
+    nextLineIndex: 18
+    choices: []
+  - speaker: 1
+    text: I uhh... forgot to ask for his work schedule. Just assumed he's always
+      there. Workaholics y'know?
+    nextLineIndex: 19
+    choices: []
+  - speaker: 0
+    text: Heh, you got that right. Gotta buddy of mind who makes video games 16+
+      hours a day. Crazy one, that guy.
+    nextLineIndex: 20
+    choices: []
+  - speaker: 0
+    text: Ahem... Anyway, what did you need to talk to your friend about?
+    nextLineIndex: 21
+    choices: []
+  - speaker: 1
+    text: Oh, you know... Just asking about his plans for...
+    nextLineIndex: -1
+    choices:
+    - choiceText: Christmas
+      nextLineIndex: 41
+    - choiceText: Easter
+      nextLineIndex: 41
+    - choiceText: July 4th
+      nextLineIndex: 22
+    - choiceText: Daylight Savings
+      nextLineIndex: 42
+    - choiceText: Valentine's Day
+      nextLineIndex: 41
+  - speaker: 0
+    text: Oh right. Almost forgot that's right around the corner.
+    nextLineIndex: 23
+    choices: []
+  - speaker: 0
+    text: I've got one more question for you and we'll be done here.
+    nextLineIndex: 24
+    choices: []
+  - speaker: 1
+    text: Ugh finally. Enough wasting my time.
+    nextLineIndex: 25
+    choices: []
+  - speaker: 0
+    text: You're gonna lose that attitude once you hear this. We caught you on the
+      parking lot cams leaving the bank with a suspicious looking duffel bag. Mind
+      telling me what was in it?
+    nextLineIndex: -1
+    choices:
+    - choiceText: Clothes
+      nextLineIndex: 43
+    - choiceText: Stolen Cash
+      nextLineIndex: 29
+    - choiceText: Camping Gear
+      nextLineIndex: 43
+    - choiceText: A Body
+      nextLineIndex: 45
+    - choiceText: Duffel Bag?
+      nextLineIndex: 26
+  - speaker: 1
+    text: Duffel bag? What duffel bag?
+    nextLineIndex: 27
+    choices: []
+  - speaker: 0
+    text: Thought I could get you with a trick question. Alright, everything checks
+      out.
+    nextLineIndex: 28
+    choices: []
+  - speaker: 0
+    text: You're free to go.
+    nextLineIndex: -1
+    choices: []
+  - speaker: 0
+    text: ...
+    nextLineIndex: 30
+    choices: []
+  - speaker: 0
+    text: Just throw this bozo in prison already.
+    nextLineIndex: -1
+    choices: []
+  - speaker: 0
+    text: You think I was born yesterday?
+    nextLineIndex: 32
+    choices: []
+  - speaker: 1
+    text: Kinda.
+    nextLineIndex: 29
+    choices: []
+  - speaker: 0
+    text: I don't know who you would've talked with to get that done, but the clerk
+      was on break the whole time you were there. You don't even have an account!
+    nextLineIndex: 47
+    choices: []
+  - speaker: 0
+    text: I was filing bankruptcy.
+    nextLineIndex: -1
+    choices: []
+  - speaker: 0
+    text: Bankruptcy?? With that fancy new lambo we found at your residence? Ha,
+      likely story. You were probably gonna pay it off with the money you stole.
+    nextLineIndex: 47
+    choices: []
+  - speaker: 1
+    text: I... had just used the bathroom?
+    nextLineIndex: 37
+    choices: []
+  - speaker: 0
+    text: HA gotcha. The bathroom was out of order. Nice try buddy, you're going
+      away for a looong time.
+    nextLineIndex: -1
+    choices: []
+  - speaker: 0
+    text: I-It's a bank... Not even a big one...
+    nextLineIndex: -1
+    choices: []
+  - speaker: 0
+    text: Who told you?? The only person there was the guard... and he was ASLEEP.
+      He's very fired by the way. And you are very arrested.
+    nextLineIndex: -1
+    choices: []
+  - speaker: 0
+    text: Nice try. None of the employees there go by that name.
+    nextLineIndex: -1
+    choices: []
+  - speaker: 0
+    text: Look, if you're going to lie, at least remember what month it is.
+    nextLineIndex: -1
+    choices: []
+  - speaker: 0
+    text: That's not even something you make plans for...
+    nextLineIndex: -1
+    choices: []
+  - speaker: 0
+    text: HA, caught ya red-handed!
+    nextLineIndex: -1
+    choices: []
+  - speaker: 0
+    text: The trick questions always get 'em. Heh, I'm so good at my job.
+    nextLineIndex: -1
+    choices: []
+  - speaker: 0
+    text: "Umm... Uhh... a body? What, why did I just say tha\u2013"
+    nextLineIndex: -1
+    choices: []
+  - speaker: 0
+    text: Okaaay, now I've got you on suspicion for murder... Hands behind your back.
+    nextLineIndex: -1
+    choices: []
+  - speaker: 0
+    text: Lock him up, boys!
     nextLineIndex: -1
     choices: []
   startLineIndex: 0
