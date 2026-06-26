@@ -14,7 +14,7 @@ public class DialogueChoice
     public string choiceText;
 
     // Index into ConversationSO.lines. -1 means "end conversation"
-    public int nextLineIndex = -1;
+    public int nextLineIndex;
 } 
 
 [System.Serializable]
@@ -27,7 +27,7 @@ public class DialogueLine
 
     // Used when this line just auto-advances to one specific next line
     // -1 means "end conversation"
-    public int nextLineIndex = -1;
+    public int nextLineIndex;
 
     // If non-empty, ConversationManager shows these as player-pickable
     // options instead of auto-advancing via nextLineIndex

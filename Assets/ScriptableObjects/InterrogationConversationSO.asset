@@ -254,27 +254,27 @@ MonoBehaviour:
     choices: []
   - speaker: 0
     text: Nice try. None of the employees there go by that name.
-    nextLineIndex: -1
+    nextLineIndex: 31
     choices: []
   - speaker: 0
     text: Look, if you're going to lie, at least remember what month it is.
-    nextLineIndex: -1
+    nextLineIndex: 30
     choices: []
   - speaker: 0
     text: That's not even something you make plans for...
-    nextLineIndex: -1
+    nextLineIndex: 41
     choices: []
   - speaker: 0
     text: HA, caught ya red-handed!
-    nextLineIndex: -1
+    nextLineIndex: 44
     choices: []
   - speaker: 0
     text: The trick questions always get 'em. Heh, I'm so good at my job.
     nextLineIndex: -1
     choices: []
-  - speaker: 0
+  - speaker: 1
     text: "Umm... Uhh... a body? What, why did I just say tha\u2013"
-    nextLineIndex: -1
+    nextLineIndex: 46
     choices: []
   - speaker: 0
     text: Okaaay, now I've got you on suspicion for murder... Hands behind your back.
