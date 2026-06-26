@@ -127,6 +127,8 @@ MonoBehaviour:
       nextLineIndex: 29
     - choiceText: Cal H.
       nextLineIndex: 40
+    - choiceText: Rob Banks
+      nextLineIndex: 29
   - speaker: 0
     text: Ah... I see. Heard he got employee of the month recently. Although, why'd
       you come by when he wasn't even there?
@@ -138,7 +140,7 @@ MonoBehaviour:
     nextLineIndex: 19
     choices: []
   - speaker: 0
-    text: Heh, you got that right. Gotta buddy of mind who makes video games 16+
+    text: Heh, you got that right. Gotta buddy of mine who makes video games 16+
       hours a day. Crazy one, that guy.
     nextLineIndex: 20
     choices: []
@@ -173,9 +175,8 @@ MonoBehaviour:
     nextLineIndex: 25
     choices: []
   - speaker: 0
-    text: You're gonna lose that attitude once you hear this. We caught you on the
-      parking lot cams leaving the bank with a suspicious looking duffel bag. Mind
-      telling me what was in it?
+    text: Try being cocky after this. You were seen on cameras outside with a large
+      duffel bag. Mind telling me what was in it?
     nextLineIndex: -1
     choices:
     - choiceText: Clothes
