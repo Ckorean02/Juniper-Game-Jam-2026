@@ -20,4 +20,14 @@ public class LoseMenu : MonoBehaviour
 
         InputManager.Instance.EnableGameplay();
     }
+
+    public void RetryButton()
+    {
+        TransitionManager.Instance.DoTransition(new TransitionRequest
+        {
+            sceneName = SceneManager.GetActiveScene().name
+        });
+
+        InputManager.Instance.EnableGameplay();
+    }
 }

@@ -10,11 +10,13 @@ public class WinMenu : MonoBehaviour
         InputManager.Instance.EnableUI();
     }
 
-    public void RestartButton()
+    public void ResetButton()
     {
+        GameFlags.ConversationResumeIndex = 0;
+
         TransitionManager.Instance.DoTransition(new TransitionRequest
         {
-            sceneName = "HeistScene",
+            sceneName = "InterrogationScene",
         });
 
         InputManager.Instance.EnableGameplay();

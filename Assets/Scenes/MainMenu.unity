@@ -175,8 +175,8 @@ MonoBehaviour:
 
 
     Everything is ready to go. The
-    guards is currently asleep, alarm systems are disabled, the plan is perfect.
-    All you have to do is walk right in, find the vault code, and clean house. Should
+    guard is currently asleep, alarm systems are disabled, the plan is perfect. All
+    you have to do is walk right in, find the vault code, and clean house. Should
     be quick and easy...'
 --- !u!1 &138296282
 GameObject:
@@ -1445,11 +1445,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1592272142464460028, guid: d5cfbbea6c99d35429884572921d86f3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 581.88007
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1592272142464460028, guid: d5cfbbea6c99d35429884572921d86f3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 623.2398
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1592272142464460028, guid: d5cfbbea6c99d35429884572921d86f3, type: 3}
       propertyPath: m_LocalPosition.z
