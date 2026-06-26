@@ -17,6 +17,7 @@ public class WinMenu : MonoBehaviour
         TransitionManager.Instance.DoTransition(new TransitionRequest
         {
             sceneName = "InterrogationScene",
+            onComplete = () => ConversationManager.Instance.BeginConversation()
         });
 
         InputManager.Instance.EnableGameplay();

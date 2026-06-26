@@ -20,7 +20,8 @@ public class VentInteract : BaseInteractable
                 TransitionManager.Instance.DoTransition(new TransitionRequest
                 {
                     sceneName = "InterrogationScene",
-                    dialogueLine = interrogationDialogue
+                    dialogueLine = interrogationDialogue,
+                    onComplete = () => ConversationManager.Instance.BeginConversation()
                 });
 
                 GameFlags.interrogationUnlocked = true;
@@ -30,6 +31,7 @@ public class VentInteract : BaseInteractable
                 TransitionManager.Instance.DoTransition(new TransitionRequest
                 {
                     sceneName = "InterrogationScene",
+                    onComplete = () => ConversationManager.Instance.BeginConversation()
                 });
             }
         }

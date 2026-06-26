@@ -227,7 +227,7 @@ MonoBehaviour:
     choices: []
   - speaker: 1
     text: I was filing bankruptcy?
-    nextLineIndex: 35
+    nextLineIndex: 33
     choices: []
   - speaker: 0
     text: Bankruptcy?? With that fancy new lambo we found at your residence? Ha,

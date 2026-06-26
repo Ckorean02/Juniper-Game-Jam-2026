@@ -25,7 +25,8 @@ public class LoseMenu : MonoBehaviour
     {
         TransitionManager.Instance.DoTransition(new TransitionRequest
         {
-            sceneName = SceneManager.GetActiveScene().name
+            sceneName = SceneManager.GetActiveScene().name,
+            onComplete = () => ConversationManager.Instance.BeginConversation()
         });
 
         InputManager.Instance.EnableGameplay();

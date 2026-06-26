@@ -3,6 +3,8 @@ using UnityEngine.InputSystem;
 
 public class ConversationManager : MonoBehaviour
 {
+    public static ConversationManager Instance { get; private set; }
+
     [SerializeField] private ConversationSO conversation;
 
     [Header("Speaker Boxes")]
@@ -26,6 +28,7 @@ public class ConversationManager : MonoBehaviour
     private int currentIndex;
     private DialogueTyper activeBox;
     private bool waitingOnChoice;
+    private bool isActive;
 
     private void OnEnable()
     {
@@ -35,6 +38,11 @@ public class ConversationManager : MonoBehaviour
     private void OnDisable()
     {
         if (next != null) next.action.Disable();
+    }
+
+    private void Awake()
+    {
+        Instance = this;
     }
 
     private void Start()
@@ -47,12 +55,11 @@ public class ConversationManager : MonoBehaviour
 
         officerBox.gameObject.SetActive(false);
         playerBox.gameObject.SetActive(false);
-
-        BeginConversation(conversation);
     }
 
     private void Update()
     {
+        if (!isActive) return;
         if (next == null || !next.action.WasPressedThisFrame()) return;
         if (waitingOnChoice) return; // choices are advanced via button clicks only
 
@@ -74,10 +81,9 @@ public class ConversationManager : MonoBehaviour
         }
     }
 
-    public void BeginConversation(ConversationSO newConversation)
+    public void BeginConversation()
     {
-        conversation = newConversation;
-
+        isActive = true;
         int resumeIndex = GameFlags.ConversationResumeIndex;
         bool hasResumePoint = resumeIndex >= 0 && conversation.IsValidIndex(resumeIndex);
 
@@ -176,6 +182,7 @@ public class ConversationManager : MonoBehaviour
         choiceCarousel.Hide();
         activeBox = null;
         gameObject.SetActive(false);
+        isActive = false;
 
         if (won)
         {
