@@ -57,7 +57,7 @@ public class ConversationManager : MonoBehaviour
         playerBox.gameObject.SetActive(false);
 
         // REMOVE WHEN BUILDING
-        BeginConversation();
+      //  BeginConversation();
     }
 
     private void Update()

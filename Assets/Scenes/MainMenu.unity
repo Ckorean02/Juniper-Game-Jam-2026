@@ -169,14 +169,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d109e77abc7eb04b92a9b207c10372d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
-  itchGameURL: https://g2ggames.itch.io/a-heist-worth-remembering
-  startGameDialogue: 'The Night of the Heist
-
-
-    Everything is ready to go. The
-    guard is currently asleep, alarm systems are disabled, the plan is perfect. All
+  itchGameURL: https://g2ggames.itch.io
+  startGameDialogue: "THE NIGHT OF THE HEIST\n\n\nEverything is ready to go. The
+    guard is currently asleep, alarm systems are disabled, the plan is perfect. \n\nAll
     you have to do is walk right in, find the vault code, and clean house. Should
-    be quick and easy...'
+    be quick and easy..."
 --- !u!1 &95564323
 GameObject:
   m_ObjectHideFlags: 0
@@ -746,7 +743,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -400}
-  m_SizeDelta: {x: 270, y: 90}
+  m_SizeDelta: {x: 270, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1165382532
 MonoBehaviour:
@@ -879,7 +876,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -200}
-  m_SizeDelta: {x: 270, y: 90}
+  m_SizeDelta: {x: 270, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1272227644
 MonoBehaviour:

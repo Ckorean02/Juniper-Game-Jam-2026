@@ -23,4 +23,9 @@ public class MusicManager : MonoBehaviour
             musicSource.Play();
         }
     }
+
+    public void AdjustVolume(float volume)
+    {
+        musicSource.volume = volume;
+    }
 }

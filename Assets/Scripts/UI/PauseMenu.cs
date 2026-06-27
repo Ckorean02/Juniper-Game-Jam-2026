@@ -20,6 +20,8 @@ public class PauseMenu : MonoBehaviour
     }
     private void OnPause(InputAction.CallbackContext obj)
     {
+        MusicManager.Instance.AdjustVolume(0.1f);
+
         container.SetActive(true);
         Time.timeScale = 0;
         InputManager.Instance.EnableUI();
@@ -27,6 +29,8 @@ public class PauseMenu : MonoBehaviour
 
     public void ResumeButton()
     {
+        MusicManager.Instance.AdjustVolume(0.4f);
+
         container.SetActive(false);
         Time.timeScale = 1;
         InputManager.Instance.EnableGameplay();
