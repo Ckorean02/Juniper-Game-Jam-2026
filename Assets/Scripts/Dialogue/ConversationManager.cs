@@ -55,6 +55,9 @@ public class ConversationManager : MonoBehaviour
 
         officerBox.gameObject.SetActive(false);
         playerBox.gameObject.SetActive(false);
+
+        // REMOVE WHEN BUILDING
+        BeginConversation();
     }
 
     private void Update()
