@@ -15,6 +15,7 @@ public class Player : MonoBehaviour
     [SerializeField] private InputActionReference interact;
 
     private float moveDir;
+    private bool isMoving;
     private bool wasMoving;
     private bool isFrozen;
 
@@ -41,7 +42,7 @@ public class Player : MonoBehaviour
         Vector3 newPos = transform.position + moveDir * Vector3.right * moveSpeed * Time.deltaTime;
         transform.position = ClampToCameraView(newPos);
 
-        bool isMoving = moveDir != 0f;
+        isMoving = moveDir != 0f;
         if (isMoving != wasMoving)
         {
             OnMovement?.Invoke(isMoving, moveDir);
@@ -103,4 +104,8 @@ public class Player : MonoBehaviour
         return position;
     }
 
+    public bool IsMoving()
+    {
+        return isMoving;
+    }
 }

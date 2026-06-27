@@ -44,6 +44,8 @@ public class CombinationRing : MonoBehaviour, IDragHandler, IPointerDownHandler,
     {
         dragging = true;
         lastDragDir = GetDirectionFromCenter(eventData.position);
+
+        SFXManager.Instance.PlaySound(SFXType.Clicking);
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -64,6 +66,8 @@ public class CombinationRing : MonoBehaviour, IDragHandler, IPointerDownHandler,
     {
         dragging = false;
         SnapToNearestSegment();
+
+        SFXManager.Instance.StopLoop(SFXType.Clicking);
     }
 
     private Vector2 GetDirectionFromCenter(Vector2 screenPos)

@@ -6,13 +6,22 @@ public class ExitDoorInteract : BaseInteractable
     [SerializeField] private GameObject targetDoor;
     [SerializeField] private Transform targetBackground;
 
+    [SerializeField] private bool isVaultDoor = false;
+
     public override void Interact()
     {
+        if (TransitionManager.Instance.IsTransitioning)
+        {
+            return;
+        }
+
         if (targetDoor == null || targetBackground == null)
         {
             Debug.LogWarning($"{name} has no target door or background assigned.", this);
             return;
         }
+
+        SFXManager.Instance.PlaySound(isVaultDoor ? SFXType.VaultOpen : SFXType.DoorOpen);
 
         TransitionManager.Instance.DoTransition(new TransitionRequest
         {

@@ -3,25 +3,6 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
-/// <summary>
-/// Single entry point for every fade transition in the game - scene loads,
-/// in-scene door transitions, and story beats with a line of dialogue in
-/// between. Lives on a persistent bootstrap object (DontDestroyOnLoad).
-///
-/// Usage:
-///   TransitionManager.Instance.DoTransition(new TransitionRequest {
-///       sceneName = "HeistScene"
-///   });
-///
-///   TransitionManager.Instance.DoTransition(new TransitionRequest {
-///       onBlackScreen = () => { Player.Instance.TeleportTo(spawn); MoveCamera(); }
-///   });
-///
-///   TransitionManager.Instance.DoTransition(new TransitionRequest {
-///       sceneName = "InterrogationScene",
-///       dialogueLine = "Three hours later, they finally let him talk."
-///   });
-/// </summary>
 public class TransitionManager : MonoBehaviour
 {
     public static TransitionManager Instance { get; private set; }
@@ -32,24 +13,16 @@ public class TransitionManager : MonoBehaviour
     [SerializeField] private string fadeInTrigger = "FadeIn";
 
     [Header("Dialogue (single line only)")]
-    [SerializeField] private GameObject dialogueRoot; // panel containing the typer, shown/hidden as a whole
+    [SerializeField] private GameObject dialogueRoot;
     [SerializeField] private DialogueTyper dialogueTyper;
-    // Bound directly here (not read through Player.OnInteractAction) because
-    // TransitionManager is a persistent bootstrap object that must keep
-    // listening for advance input even when the destination scene has no
-    // Player at all (e.g. a player-less cutscene/interrogation scene).
-    // Point this at the same interact action Player uses, so the hotkey
-    // stays consistent across both.
     [SerializeField] private InputActionReference interactAction;
 
-    /// <summary>True while a transition is in progress.</summary>
+    [SerializeField] private GameObject spacebarCanvas;
+
     public bool IsTransitioning { get; private set; }
 
-    // Signaled by Animation Events placed on the fade clips - see OnFadeOutComplete / OnFadeInComplete below.
     private UniTaskCompletionSource fadeOutTcs;
     private UniTaskCompletionSource fadeInTcs;
-
-    // Signaled when the player advances the single dialogue line.
     private UniTaskCompletionSource dialogueAdvanceTcs;
 
     private void Awake()
@@ -66,6 +39,11 @@ public class TransitionManager : MonoBehaviour
         if (dialogueRoot != null)
         {
             dialogueRoot.SetActive(false);
+        }
+
+        if (spacebarCanvas != null)
+        {
+            spacebarCanvas.SetActive(false);
         }
     }
 
@@ -86,10 +64,6 @@ public class TransitionManager : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Runs a transition: fade out -> (load scene) -> (onBlackScreen) -> (dialogue) -> fade in -> onComplete.
-    /// Fire-and-forget; call sites don't need to await this.
-    /// </summary>
     public void DoTransition(TransitionRequest request)
     {
         if (IsTransitioning)
@@ -120,6 +94,8 @@ public class TransitionManager : MonoBehaviour
             await PlayDialogueLine(request.dialogueLine);
         }
 
+        spacebarCanvas?.SetActive(false); // make sure it's off before the screen fades back in
+
         await FadeIn();
 
         Player.Instance?.SetFrozen(false);
@@ -142,19 +118,11 @@ public class TransitionManager : MonoBehaviour
         await fadeInTcs.Task;
     }
 
-    /// <summary>
-    /// Add an Animation Event on the fade-out clip, at the frame where the
-    /// screen is fully black, calling this method.
-    /// </summary>
     public void OnFadeOutComplete()
     {
         fadeOutTcs?.TrySetResult();
     }
 
-    /// <summary>
-    /// Add an Animation Event on the fade-in clip, at the final frame,
-    /// calling this method.
-    /// </summary>
     public void OnFadeInComplete()
     {
         fadeInTcs?.TrySetResult();
@@ -166,28 +134,41 @@ public class TransitionManager : MonoBehaviour
         dialogueAdvanceTcs = new UniTaskCompletionSource();
 
         dialogueTyper.Play(line);
+        SFXManager.Instance.PlaySound(SFXType.Typing);
+
+        MonitorTypingSFX().Forget();
 
         await dialogueAdvanceTcs.Task;
 
+        SFXManager.Instance.StopLoop(SFXType.Typing);
+        spacebarCanvas?.SetActive(false); // input was just consumed, hide the prompt immediately
         dialogueTyper.Clear();
         dialogueRoot.SetActive(false);
+    }
+
+    private async UniTaskVoid MonitorTypingSFX()
+    {
+        while (dialogueTyper.IsTyping)
+        {
+            await UniTask.Yield();
+        }
+        SFXManager.Instance.StopLoop(SFXType.Typing);
+        spacebarCanvas?.SetActive(true); // typing just finished, prompt the player to advance
     }
 
     private void OnAdvanceDialogueInput(InputAction.CallbackContext ctx)
     {
         if (dialogueAdvanceTcs == null)
         {
-            return; // no dialogue active, ignore
+            return;
         }
 
         if (dialogueTyper.IsTyping)
         {
-            // First press: snap to full line instead of advancing.
             dialogueTyper.SkipToEnd();
             return;
         }
 
-        // Second press: actually advance past the line.
         var tcs = dialogueAdvanceTcs;
         dialogueAdvanceTcs = null;
         tcs.TrySetResult();

@@ -49,6 +49,7 @@ public class DialogueTyper : MonoBehaviour
         typingCts?.Cancel();
         typingCts?.Dispose();
         typingCts = null;
+
     }
 
     private async UniTaskVoid PlayTextAsync(string text, CancellationToken cancellationToken)

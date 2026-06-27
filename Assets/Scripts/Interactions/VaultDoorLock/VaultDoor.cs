@@ -8,6 +8,11 @@ public class VaultDoor : BaseInteractable
 
     public override void Interact()
     {
+        if (TransitionManager.Instance.IsTransitioning)
+        {
+            return;
+        }
+
         if (!GameFlags.vaultUnlocked)
         {
             // Show the lock UI
@@ -15,6 +20,7 @@ public class VaultDoor : BaseInteractable
         }
         else
         {
+            SFXManager.Instance.PlaySound(SFXType.VaultOpen);
             OpenDoor();
         }
     }

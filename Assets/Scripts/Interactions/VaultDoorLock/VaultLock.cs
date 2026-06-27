@@ -70,6 +70,8 @@ public class VaultLock : MonoBehaviour
 
         if (vaultDoor != null)
             vaultDoor.SetUnlocked(true);
+
+        SFXManager.Instance.PlaySound(SFXType.VaultUnlock);
     }
 
     // Call this when the player opens the lock UI, in case they re-enter after failing

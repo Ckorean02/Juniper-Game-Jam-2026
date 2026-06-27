@@ -13,5 +13,7 @@ public class MoneyPileInteract : BaseInteractable
     {
         moneyPileObject.SetActive(false);
         GameFlags.moneyTaken = true;
+
+        SFXManager.Instance.PlaySound(SFXType.TakeMoney);
     }
 }

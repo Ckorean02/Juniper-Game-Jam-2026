@@ -13,8 +13,15 @@ public class VentInteract : BaseInteractable
 
     public override void Interact()
     {
+        if (TransitionManager.Instance.IsTransitioning)
+        {
+            return;
+        }
+
         if (GameFlags.moneyTaken)
         {
+            SFXManager.Instance.PlaySound(SFXType.VentOpen);
+
             if (!GameFlags.interrogationUnlocked)
             {
                 TransitionManager.Instance.DoTransition(new TransitionRequest
