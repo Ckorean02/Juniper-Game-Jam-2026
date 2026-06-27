@@ -1,11 +1,16 @@
+using System;
 using UnityEngine;
 
 public class WinMenu : MonoBehaviour
 {
     [SerializeField] private GameObject container;
+    [SerializeField] private AudioClip winMusic;
+  //  [SerializeField] private AudioClip interrogationMusic;
 
     public void Show()
     {
+        MusicManager.Instance.ChangeMusic(winMusic);
+
         container.SetActive(true);
         InputManager.Instance.EnableUI();
     }

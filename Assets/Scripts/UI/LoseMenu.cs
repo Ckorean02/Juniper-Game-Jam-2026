@@ -7,6 +7,9 @@ public class LoseMenu : MonoBehaviour
 
     public void Show()
     {
+        MusicManager.Instance.ChangeMusic(null);
+        SFXManager.Instance.PlaySound(SFXType.SadNoise);
+
         container.SetActive(true);
         InputManager.Instance.EnableUI();
     }
