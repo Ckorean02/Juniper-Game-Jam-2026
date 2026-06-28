@@ -13,6 +13,8 @@ public class WinMenu : MonoBehaviour
 
         container.SetActive(true);
         InputManager.Instance.EnableUI();
+
+        WebGLLocalStorage.MetaGameComplete("G2Ggames/AHeistWorthRemembering");
     }
 
     public void ResetButton()
