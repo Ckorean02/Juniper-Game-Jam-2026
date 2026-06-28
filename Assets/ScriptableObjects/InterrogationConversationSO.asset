@@ -100,13 +100,13 @@ MonoBehaviour:
       your footprints found in the back hallway? You had no reason to be there."
     nextLineIndex: -1
     choices:
-    - choiceText: Friend
+    - choiceText: Find My Friend
       nextLineIndex: 15
     - choiceText: Bathroom
       nextLineIndex: 36
     - choiceText: Got Lost
       nextLineIndex: 38
-    - choiceText: Was Told To
+    - choiceText: Guard Told Me To
       nextLineIndex: 39
   - speaker: 1
     text: I was umm... also looking for my friend who works there!
@@ -181,8 +181,8 @@ MonoBehaviour:
       duffel bag. Mind telling me what was in it?
     nextLineIndex: -1
     choices:
-    - choiceText: Clothes
-      nextLineIndex: 43
+    - choiceText: Your mom
+      nextLineIndex: 29
     - choiceText: Stolen Cash
       nextLineIndex: 29
     - choiceText: Camping Gear
@@ -248,8 +248,8 @@ MonoBehaviour:
     nextLineIndex: 30
     choices: []
   - speaker: 0
-    text: Who told you?? The only person there was the guard... and he was ASLEEP.
-      He's very fired by the way. And you are very arrested.
+    text: Told you?? The guard was ASLEEP. He's very fired by the way. And you are
+      very arrested.
     nextLineIndex: -1
     choices: []
   - speaker: 0
